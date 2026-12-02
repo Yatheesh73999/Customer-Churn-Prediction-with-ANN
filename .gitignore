@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+artifacts/
+cleaned_customer_churn*.csv
+customer_churn_ann.keras
+customer_churn_preprocessor.joblib
+best_customer_churn_model/
