@@ -2,11 +2,11 @@
 
 An end-to-end TensorFlow/Keras workflow for classifying customer churn. It compares several small neural-network configurations, selects a decision threshold on validation data, and evaluates the selected model on a held-out test set.
 
-## Privacy
+## Dataset
 
-The original dataset contains real customer-level records, so it is intentionally excluded from this repository. The previously trained model and preprocessing files are also excluded because they were derived from that data. Do not add these files to version control without an appropriate privacy review and authorization.
+The repository includes `cleaned_customer_churn.csv`, a synthetic dataset confirmed by the project owner. It contains 180 rows and 13 columns, including a customer identifier, demographic and account attributes, and the `Churn` target. The notebook removes the identifier from model features.
 
-To run the notebook, place an authorized local copy of `cleaned_customer_churn.csv` beside the notebook. The `.gitignore` excludes matching dataset files and the existing model artifacts.
+The trained model and preprocessing artifacts remain excluded; run the notebook to reproduce the workflow.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 jupyter notebook customer_churn_ann.ipynb
 ```
 
-Run the notebook cells from top to bottom. If the local dataset is missing, the notebook stops with instructions instead of looking for a machine-specific path.
+Run the notebook cells from top to bottom. It reads `cleaned_customer_churn.csv` from the repository root.
 
 ## Workflow
 
@@ -29,4 +29,4 @@ Run the notebook cells from top to bottom. If the local dataset is missing, the 
 4. Compare ANN configurations using validation ROC-AUC and early stopping.
 5. Select a classification threshold using validation data and report test-set metrics.
 
-The source dataset is small. Results should be treated as exploratory and should not be used for customer decisions without appropriate data-governance review and validation on representative data.
+The synthetic dataset is small and cannot establish real-world performance. Results are exploratory and should not be used for customer decisions without validation on representative data and appropriate governance.
